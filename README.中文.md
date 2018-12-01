@@ -78,17 +78,16 @@ module.exports = {
 
 ## 更多示例
 ### 入口配置
-> the entry can be configured via the pluginOptions in vue.config.js
 ``` javascript
 module.exports = {
   // Other options...
 
   pluginOptions: {
       dll: {
-           // Single entry
+           // 单入口
           entry: ['vue', 'axios'],
 
-          // Multiple entry
+          // 多入口
           entry: {
             vendorNameOne: ['vue-route'],
             vendorNameTwo: ['vue-vuex'], 
