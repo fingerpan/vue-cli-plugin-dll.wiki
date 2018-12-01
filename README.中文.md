@@ -53,13 +53,13 @@ module.exports = {
   // Other options...
 
   pluginOptions: {
-    dll: {
+     dll: {
       // 开启 DllReferencePlugin 
       open: true,
       // 手动注入
-      inject: true'
+      inject: true',
       // 入口
-      entry: ''
+      entry: '',
       // 存放位置
       output: ''
     }
