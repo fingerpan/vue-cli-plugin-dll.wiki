@@ -7,16 +7,16 @@ Vue CLI 3 plugin for Dll and DllReference
 
 > 确保你安装的是 vue-cli 3.x.x 版本
 ```
-vue -V
+$ vue -V
 ```
 
 ### 安装
 ``` bash
-vue add dll 
+$ vue add dll 
 
 # OR 
 
-vue invoke dll
+$vue invoke dll
 ```
 
 
@@ -39,11 +39,11 @@ vue invoke dll
 ### 生成Dll文件
 
 ```bash
-npm run dll
+$ npm run dll
 
 #OR
 
-npx vue-cli-service dll
+$ npx vue-cli-service dll
 ```
 
 ## 配置参数
@@ -80,12 +80,12 @@ module.exports = {
 | 参数 | 类型/值集 | 描述| 默认值 | 是否必填 |
 | :--- | :--- | :--- | :--- | :--- |
 | entry | Object/Array/String | 入口配置 | null | true 
-| open | Boolean | 启用 DllReferencePlugin  | true | false 
+| open | true/false/'auto' | 启用 DllReferencePlugin  | 'auto'| false 
 | output | String | chunk和manifest 存放的目录 | 'yourProjectPath/public/dll' | false 
-| inject | true/false/'auto' | 自动注入 | 'auto' |  false
+| inject | Boolean | 自动将打包的vendor注入到index.html | true |  false
 
 ## 更多示例
-### 入口配置
+### entry config
 ``` javascript
 module.exports = {
   // Other options...
@@ -100,6 +100,37 @@ module.exports = {
             vendorNameOne: ['vue-route'],
             vendorNameTwo: ['vue-vuex'], 
          }
+      }
+   }
+}
+```
+
+### open config
+> 增加 webpack.DllReferencePlugin 插件
+``` javascript
+module.exports = {
+  // Other options...
+
+  pluginOptions: {
+      dll: {
+          entry: ['vue'],
+          // 只在生产环境加入 webpack.DllReferencePlugin 插件
+          open: process.env.NODE_ENV === 'production',      
+      }
+   }
+}
+```
+### inject config
+>  是否自动将执行dll命令执行打包的vendor包自动注入到index.html中去
+``` javascript
+module.exports = {
+  // Other options...
+
+  pluginOptions: {
+      dll: {
+        entry: ['vue'],
+        // 如果你手动的在index.html 中引用了 打包完成后的vendor, 你可以关闭注入。
+        inject: false
       }
    }
 }
