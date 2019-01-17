@@ -135,3 +135,53 @@ module.exports = {
    }
 }
 ```
+### 按需加载
+由于预打包机制跟主打包机制是完全分割的，所以我们只能采用另外一种方式进行模拟按需打包
+>> 在这个例子中，以elemnent-ui为例子，做按需加载部分组件。
+新建一个element.js文件在项目中（此例子将element.js和main.js入口文件同级）
+```
+// 引入css
+import 'element-ui/lib/theme-chalk/index.css'
+// 你需要在这里加载你需要用到的组件
+import  {Input} from 'element-ui'
+
+const element = {
+
+  install: function (Vue) {
+    Vue.component(Input.name, Input)
+  }
+}
+export default elemen
+```
+然后在vue.config.js中加上配置
+```
+// vue.config.js
+module.exports = {
+  // 其他配置..
+
+  pluginOptions: {
+    dll: {
+      entry: {
+        // 你新加的element.js文件路径
+        index: ['./src/element.js'],
+      }
+    }
+  },
+} 
+```
+在你的入口文件(main.js)引入这个文件并且注册， eg:
+```
+import element from './element.js'
+Vue.use(element)
+```
+然后执行： npn run dll
+
+注意点：
+
+1. 在使用这个分包之前，你要确定好你已经按照elementUI做好按需加载的步骤，配置好babel-plugin-component
+2. 每一次有element.js有改动，需要重新打包一次最新的。执行命令 npm run dll
+
+
+
+
+
