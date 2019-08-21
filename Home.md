@@ -1,1 +1,1 @@
-Welcome to the vue-cli-plugin-dll wiki!
+【中文文档】
