@@ -26,7 +26,7 @@ $vue invoke dll
  module.exports = {
     pluginOptions: {
         dll: {
-            entry: ['vue', 'vue-route']
+            entry: ['vue', 'vue-router']
         }
     }
  }
@@ -98,7 +98,7 @@ module.exports = {
 
           // 多入口
           entry: {
-            vendorNameOne: ['vue-route'],
+            vendorNameOne: ['vue-router'],
             vendorNameTwo: ['vue-vuex'],
          }
       }
